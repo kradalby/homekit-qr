@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>homekit-qr: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/kradalby/homekit-qr/categories.go (100.0%)</option>
+				
+				<option value="file1">github.com/kradalby/homekit-qr/homekit.go (97.1%)</option>
+				
+				<option value="file2">github.com/kradalby/homekit-qr/qrcode.go (94.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package homekitqr
+
+// Category represents a HomeKit accessory category
+type Category string
+
+// HomeKit accessory categories
+// Reference: https://github.com/maximkulkin/esp-homekit/blob/master/include/homekit/types.h#L41
+const (
+        CategoryOther              Category = "other"
+        CategoryBridge             Category = "bridge"
+        CategoryFan                Category = "fan"
+        CategoryGarage             Category = "garage"
+        CategoryLightbulb          Category = "lightbulb"
+        CategoryDoorLock           Category = "doorLock"
+        CategoryOutlet             Category = "outlet"
+        CategorySwitch             Category = "switch"
+        CategoryThermostat         Category = "thermostat"
+        CategorySensor             Category = "sensor"
+        CategorySecuritySystem     Category = "securitySystem"
+        CategoryDoor               Category = "door"
+        CategoryWindow             Category = "window"
+        CategoryWindowCovering     Category = "windowCovering"
+        CategoryProgrammableSwitch Category = "programmableSwitch"
+        CategoryRangeExtender      Category = "rangeExtender"
+        CategoryIPCamera           Category = "ipCamera"
+        CategoryVideoDoorBell      Category = "videoDoorBell"
+        CategoryAirPurifier        Category = "airPurifier"
+        CategoryHeater             Category = "heater"
+        CategoryAirConditioner     Category = "airConditioner"
+        CategoryHumidifier         Category = "humidifier"
+        CategoryDehumidifier       Category = "dehumidifier"
+        CategoryAppleTV            Category = "appleTv"
+        CategorySpeaker            Category = "speaker"
+        CategoryAirport            Category = "airport"
+        CategorySprinkler          Category = "sprinkler"
+        CategoryFaucet             Category = "faucet"
+        CategoryShowerHead         Category = "showerHead"
+        CategoryTelevision         Category = "television"
+        CategoryTargetController   Category = "targetController"
+)
+
+// categories maps category names to their numeric IDs
+var categories = map[Category]int{
+        CategoryOther:              1,
+        CategoryBridge:             2,
+        CategoryFan:                3,
+        CategoryGarage:             4,
+        CategoryLightbulb:          5,
+        CategoryDoorLock:           6,
+        CategoryOutlet:             7,
+        CategorySwitch:             8,
+        CategoryThermostat:         9,
+        CategorySensor:             10,
+        CategorySecuritySystem:     11,
+        CategoryDoor:               12,
+        CategoryWindow:             13,
+        CategoryWindowCovering:     14,
+        CategoryProgrammableSwitch: 15,
+        CategoryRangeExtender:      16,
+        CategoryIPCamera:           17,
+        CategoryVideoDoorBell:      18,
+        CategoryAirPurifier:        19,
+        CategoryHeater:             20,
+        CategoryAirConditioner:     21,
+        CategoryHumidifier:         22,
+        CategoryDehumidifier:       23,
+        CategoryAppleTV:            24,
+        CategorySpeaker:            26,
+        CategoryAirport:            27,
+        CategorySprinkler:          28,
+        CategoryFaucet:             29,
+        CategoryShowerHead:         30,
+        CategoryTelevision:         31,
+        CategoryTargetController:   32,
+}
+
+// CategoryID returns the numeric ID for a category
+func CategoryID(category Category) (int, bool) <span class="cov8" title="1">{
+        id, ok := categories[category]
+        return id, ok
+}</span>
+
+// ValidCategory checks if a category is valid
+func ValidCategory(category Category) bool <span class="cov8" title="1">{
+        _, ok := categories[category]
+        return ok
+}</span>
+
+// AllCategories returns a list of all valid categories
+func AllCategories() []Category <span class="cov8" title="1">{
+        cats := make([]Category, 0, len(categories))
+        for cat := range categories </span><span class="cov8" title="1">{
+                cats = append(cats, cat)
+        }</span>
+        <span class="cov8" title="1">return cats</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package homekitqr
+
+import (
+        "errors"
+        "fmt"
+        "math/big"
+        "strconv"
+        "strings"
+)
+
+var (
+        // ErrInvalidPairingCode indicates the pairing code is not valid
+        ErrInvalidPairingCode = errors.New("pairing code must be exactly 8 digits")
+        // ErrInvalidCategory indicates the category is not valid
+        ErrInvalidCategory = errors.New("invalid HomeKit category")
+        // ErrInvalidFlag indicates the flag value is out of range
+        ErrInvalidFlag = errors.New("flag must be between 0 and 15")
+)
+
+// SetupURIConfig contains the configuration for generating a setup URI
+type SetupURIConfig struct {
+        Category    Category
+        Flag        int    // Connection flags: 1=NFC, 2=IP, 4=BLE, 8=WAC
+        PairingCode string // 8-digit pairing code
+        SetupID     string // Setup ID (optional)
+        Version     int    // Version (default: 0)
+        Reserved    int    // Reserved bits (default: 0)
+}
+
+// ComposeSetupURI generates a HomeKit setup URI from the given configuration
+// The URI format is X-HM://&lt;9-char-base36-payload&gt;&lt;setupID&gt;
+// Reference: https://github.com/maximkulkin/esp-homekit/blob/master/tools/gen_qrcode
+func ComposeSetupURI(config SetupURIConfig) (string, error) <span class="cov8" title="1">{
+        // Validate pairing code
+        if !ValidatePairingCode(config.PairingCode) </span><span class="cov8" title="1">{
+                return "", ErrInvalidPairingCode
+        }</span>
+
+        // Validate category
+        <span class="cov8" title="1">categoryID, ok := CategoryID(config.Category)
+        if !ok </span><span class="cov8" title="1">{
+                return "", ErrInvalidCategory
+        }</span>
+
+        // Validate flag
+        <span class="cov8" title="1">if config.Flag &lt; 0 || config.Flag &gt; 15 </span><span class="cov8" title="1">{
+                return "", ErrInvalidFlag
+        }</span>
+
+        // Parse pairing code as integer
+        <span class="cov8" title="1">password, err := strconv.Atoi(config.PairingCode)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("invalid pairing code: %w", err)
+        }</span>
+
+        // Build the payload according to HomeKit specification
+        // The payload is constructed by bit-shifting and OR-ing the following fields:
+        // - version (3 bits)
+        // - reserved (4 bits)
+        // - category (8 bits)
+        // - flag (4 bits)
+        // - password (27 bits)
+
+        <span class="cov8" title="1">payload := int64(0)
+
+        // Add version (3 bits)
+        payload |= int64(config.Version &amp; 0x7)
+
+        // Shift and add reserved (4 bits)
+        payload &lt;&lt;= 4
+        payload |= int64(config.Reserved &amp; 0xf)
+
+        // Shift and add category (8 bits)
+        payload &lt;&lt;= 8
+        payload |= int64(categoryID &amp; 0xff)
+
+        // Shift and add flag (4 bits)
+        payload &lt;&lt;= 4
+        payload |= int64(config.Flag &amp; 0xf)
+
+        // Shift and add password (27 bits)
+        // Use big.Int for the final shift to handle large numbers
+        payloadBig := big.NewInt(payload)
+        payloadBig.Lsh(payloadBig, 27)
+
+        passwordBig := big.NewInt(int64(password &amp; 0x7fffffff))
+        payloadBig.Or(payloadBig, passwordBig)
+
+        // Convert to base36 uppercase, padded to 9 characters
+        payloadBase36 := strings.ToUpper(payloadBig.Text(36))
+        if len(payloadBase36) &lt; 9 </span><span class="cov8" title="1">{
+                payloadBase36 = strings.Repeat("0", 9-len(payloadBase36)) + payloadBase36
+        }</span>
+
+        <span class="cov8" title="1">return fmt.Sprintf("X-HM://%s%s", payloadBase36, config.SetupID), nil</span>
+}
+
+// ValidatePairingCode checks if a pairing code is valid (exactly 8 digits)
+func ValidatePairingCode(code string) bool <span class="cov8" title="1">{
+        if len(code) != 8 </span><span class="cov8" title="1">{
+                return false
+        }</span>
+
+        <span class="cov8" title="1">for _, c := range code </span><span class="cov8" title="1">{
+                if c &lt; '0' || c &gt; '9' </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+        }
+
+        <span class="cov8" title="1">return true</span>
+}
+
+// FormatPairingCode formats a pairing code with dashes (XXX-XX-XXX)
+func FormatPairingCode(code string) string <span class="cov8" title="1">{
+        if len(code) != 8 </span><span class="cov8" title="1">{
+                return code
+        }</span>
+        <span class="cov8" title="1">return fmt.Sprintf("%s-%s-%s", code[0:3], code[3:5], code[5:8])</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package homekitqr
+
+import (
+        "fmt"
+        "strings"
+
+        "github.com/skip2/go-qrcode"
+)
+
+// QRCodeConfig contains configuration for generating QR codes
+type QRCodeConfig struct {
+        SetupURIConfig
+        Size int // Size in pixels for image output (default: 256)
+}
+
+// GenerateQRTerminal generates an ASCII QR code for terminal display
+func GenerateQRTerminal(config QRCodeConfig) (string, error) <span class="cov8" title="1">{
+        setupURI, err := ComposeSetupURI(config.SetupURIConfig)
+        if err != nil </span><span class="cov8" title="1">{
+                return "", err
+        }</span>
+
+        // Generate QR code
+        <span class="cov8" title="1">qr, err := qrcode.New(setupURI, qrcode.Medium)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("failed to generate QR code: %w", err)
+        }</span>
+
+        // Convert to terminal string
+        <span class="cov8" title="1">return qr.ToSmallString(false), nil</span>
+}
+
+// GenerateQRPNG generates a PNG QR code as bytes
+func GenerateQRPNG(config QRCodeConfig) ([]byte, error) <span class="cov8" title="1">{
+        setupURI, err := ComposeSetupURI(config.SetupURIConfig)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">size := config.Size
+        if size == 0 </span><span class="cov8" title="1">{
+                size = 256
+        }</span>
+
+        // Generate PNG bytes
+        <span class="cov8" title="1">png, err := qrcode.Encode(setupURI, qrcode.Medium, size)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to generate PNG QR code: %w", err)
+        }</span>
+
+        <span class="cov8" title="1">return png, nil</span>
+}
+
+// GenerateQRCodeWithLabel generates a terminal QR code with a formatted label
+// showing the pairing code
+func GenerateQRCodeWithLabel(config QRCodeConfig) (string, error) <span class="cov8" title="1">{
+        qrString, err := GenerateQRTerminal(config)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov8" title="1">var sb strings.Builder
+
+        // Add header
+        sb.WriteString("\n╔══════════════════════════════════╗\n")
+        sb.WriteString("║   HomeKit QR Code for Pairing    ║\n")
+        sb.WriteString("╚══════════════════════════════════╝\n\n")
+
+        // Add QR code
+        sb.WriteString(qrString)
+        sb.WriteString("\n")
+
+        // Add pairing code with formatting
+        formattedCode := FormatPairingCode(config.PairingCode)
+        sb.WriteString("╔══════════════════════════════════╗\n")
+        sb.WriteString(fmt.Sprintf("║     Pairing Code: %s      ║\n", formattedCode))
+        sb.WriteString("╚══════════════════════════════════╝\n")
+
+        // Add category and setup info
+        sb.WriteString(fmt.Sprintf("\nCategory: %s\n", config.Category))
+
+        flagStr := flagToString(config.Flag)
+        sb.WriteString(fmt.Sprintf("Connection: %s\n", flagStr))
+
+        if config.SetupID != "" </span><span class="cov8" title="1">{
+                sb.WriteString(fmt.Sprintf("Setup ID: %s\n", config.SetupID))
+        }</span>
+
+        <span class="cov8" title="1">setupURI, _ := ComposeSetupURI(config.SetupURIConfig)
+        sb.WriteString(fmt.Sprintf("\nSetup URI: %s\n", setupURI))
+
+        return sb.String(), nil</span>
+}
+
+// flagToString converts flag bits to human-readable string
+func flagToString(flag int) string <span class="cov8" title="1">{
+        var flags []string
+
+        if flag&amp;1 != 0 </span><span class="cov8" title="1">{
+                flags = append(flags, "NFC")
+        }</span>
+        <span class="cov8" title="1">if flag&amp;2 != 0 </span><span class="cov8" title="1">{
+                flags = append(flags, "IP")
+        }</span>
+        <span class="cov8" title="1">if flag&amp;4 != 0 </span><span class="cov8" title="1">{
+                flags = append(flags, "BLE")
+        }</span>
+        <span class="cov8" title="1">if flag&amp;8 != 0 </span><span class="cov8" title="1">{
+                flags = append(flags, "WAC")
+        }</span>
+
+        <span class="cov8" title="1">if len(flags) == 0 </span><span class="cov8" title="1">{
+                return "None"
+        }</span>
+
+        <span class="cov8" title="1">return strings.Join(flags, ", ")</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
