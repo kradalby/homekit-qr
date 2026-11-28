@@ -82,7 +82,7 @@ func main() {
 			os.Exit(1)
 		}
 
-		err = os.WriteFile(*pngFile, pngBytes, 0644)
+		err = os.WriteFile(*pngFile, pngBytes, 0o644)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "Error writing PNG file: %v\n", err)
 			os.Exit(1)

@@ -73,21 +73,21 @@ func GenerateQRCodeWithLabel(config QRCodeConfig) (string, error) {
 	// Add pairing code with formatting
 	formattedCode := FormatPairingCode(config.PairingCode)
 	sb.WriteString("╔══════════════════════════════════╗\n")
-	sb.WriteString(fmt.Sprintf("║     Pairing Code: %s      ║\n", formattedCode))
+	fmt.Fprintf(&sb, "║     Pairing Code: %s      ║\n", formattedCode)
 	sb.WriteString("╚══════════════════════════════════╝\n")
 
 	// Add category and setup info
-	sb.WriteString(fmt.Sprintf("\nCategory: %s\n", config.Category))
+	fmt.Fprintf(&sb, "\nCategory: %s\n", config.Category)
 
 	flagStr := flagToString(config.Flag)
-	sb.WriteString(fmt.Sprintf("Connection: %s\n", flagStr))
+	fmt.Fprintf(&sb, "Connection: %s\n", flagStr)
 
 	if config.SetupID != "" {
-		sb.WriteString(fmt.Sprintf("Setup ID: %s\n", config.SetupID))
+		fmt.Fprintf(&sb, "Setup ID: %s\n", config.SetupID)
 	}
 
 	setupURI, _ := ComposeSetupURI(config.SetupURIConfig)
-	sb.WriteString(fmt.Sprintf("\nSetup URI: %s\n", setupURI))
+	fmt.Fprintf(&sb, "\nSetup URI: %s\n", setupURI)
 
 	return sb.String(), nil
 }
